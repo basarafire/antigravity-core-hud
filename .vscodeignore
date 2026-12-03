@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+webview/**
+scripts/**
+node_modules/**
+tsconfig.json
+esbuild.mjs
+SPEC.md
+*.vsix
+.DS_Store

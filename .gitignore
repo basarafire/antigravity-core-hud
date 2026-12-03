@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build & Package outputs
+dist/
+*.vsix
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Local environment files
+.env
+.env.*

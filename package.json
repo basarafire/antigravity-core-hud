@@ -1,0 +1,165 @@
+{
+  "name": "antigravity-core-hud",
+  "displayName": "Antigravity Core HUD",
+  "description": "SF cockpit / energy reactor style real-time AI quota monitor for Antigravity IDE & VS Code.",
+  "version": "0.1.0",
+  "publisher": "antigravity-hud",
+  "license": "MIT",
+    "repository": {
+    "type": "git",
+    "url": "https://github.com/basarafire/antigravity-core-hud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/basarafire/antigravity-core-hud/issues"
+  },
+  "homepage": "https://github.com/basarafire/antigravity-core-hud#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "antigravity",
+    "quota",
+    "hud",
+    "reactor",
+    "monitor",
+    "ai"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-core-hud",
+          "title": "Antigravity Core HUD",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-core-hud": [
+        {
+          "type": "webview",
+          "id": "antigravityCoreHud.mainView",
+          "name": "Core Reactor"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityCoreHud.focus",
+        "title": "Focus HUD",
+        "category": "Antigravity Core HUD"
+      },
+      {
+        "command": "antigravityCoreHud.refresh",
+        "title": "Refresh Quota Now",
+        "category": "Antigravity Core HUD"
+      },
+      {
+        "command": "antigravityCoreHud.toggleMock",
+        "title": "Toggle Mock Mode",
+        "category": "Antigravity Core HUD"
+      },
+      {
+        "command": "antigravityCoreHud.cycleTheme",
+        "title": "Cycle Theme Preset",
+        "category": "Antigravity Core HUD"
+      },
+      {
+        "command": "antigravityCoreHud.showDebugRaw",
+        "title": "Show Raw RPC Sample",
+        "category": "Antigravity Core HUD"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Core HUD",
+      "properties": {
+        "antigravityCoreHud.pollingIntervalMs": {
+          "type": "number",
+          "default": 15000,
+          "minimum": 5000,
+          "description": "Polling interval in milliseconds when the editor or HUD is active (minimum 5000ms)."
+        },
+        "antigravityCoreHud.theme": {
+          "type": "string",
+          "enum": [
+            "cyber",
+            "glass",
+            "crt"
+          ],
+          "enumDescriptions": [
+            "Cyber Reactor (Deep navy + neon glow + particles)",
+            "Apple Glass (Frosted glass + subtle hairline border)",
+            "CRT Terminal (Pitch black + phosphor green + scanlines)"
+          ],
+          "default": "cyber",
+          "description": "Visual theme preset for the Core HUD."
+        },
+        "antigravityCoreHud.mockMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable mock simulation mode to preview reactor animations and states without consuming quota."
+        },
+        "antigravityCoreHud.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show active model remaining quota in the VS Code status bar."
+        },
+        "antigravityCoreHud.preferredModelId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional preferred model ID or label substring to track as the active core model."
+        },
+        "antigravityCoreHud.cautionEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a CAUTION alert banner and IDE notification when quota drops below configured thresholds."
+        },
+        "antigravityCoreHud.cautionThresholdPct": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "maximum": 99,
+          "description": "Remaining quota percentage threshold to trigger a CAUTION warning (default: 30%)."
+        },
+        "antigravityCoreHud.criticalThresholdPct": {
+          "type": "number",
+          "default": 15,
+          "minimum": 0,
+          "maximum": 99,
+          "description": "Remaining quota percentage threshold to trigger a CRITICAL alert (default: 15%)."
+        },
+        "antigravityCoreHud.cautionIncludeWeekly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also trigger CAUTION alerts when the Weekly quota drops below the threshold."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:ext": "node esbuild.mjs",
+    "build:webview": "vite build --config webview/vite.config.ts",
+    "build": "npm run build:ext && npm run build:webview",
+    "typecheck": "tsc --noEmit && tsc -p webview/tsconfig.json --noEmit",
+    "watch:ext": "node esbuild.mjs --watch",
+    "watch:webview": "vite build --config webview/vite.config.ts --watch",
+    "test:rpc": "node scripts/test-rpc.mjs",
+    "package": "npm run build && npx vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
